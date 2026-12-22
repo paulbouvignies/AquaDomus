@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AquaDomus, programmateur d'arrosage à fabriquer soi-même</title>
+  <meta name="description" content="Un ESP32 et quatre relais pour arroser le jardin depuis le navigateur. Démo en ligne, câblage et installation.">
+  <meta property="og:title" content="AquaDomus">
+  <meta property="og:description" content="Un programmateur d'arrosage à fabriquer soi-même, piloté depuis le navigateur.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://paulbouvignies.github.io/AquaDomus/apercu.png">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14211f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <span class="brand"><img src="favicon.svg" width="32" height="32" alt="">AquaDomus</span>
+  <nav aria-label="Navigation">
+    <a href="#cablage">Câblage</a>
+    <a href="#installation">Installation</a>
+    <a href="https://github.com/paulbouvignies/AquaDomus">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>L'arrosage du jardin, dans un boîtier que vous fabriquez</h1>
+      <p class="lead">Un ESP32 et quatre relais remplacent le programmateur du commerce. L'interface s'ouvre dans le navigateur, sur votre réseau. Rien à installer sur le téléphone, aucun abonnement.</p>
+      <div class="actions">
+        <a class="btn main" href="demo/">Ouvrir la démo en grand</a>
+        <a class="btn" href="#installation">Installer sur un ESP32</a>
+      </div>
+    </div>
+    <figure class="phone">
+      <iframe src="demo/" title="Démo interactive d'AquaDomus"></iframe>
+      <figcaption>La vraie interface, avec un contrôleur simulé. Arrêtez le gazon, lancez les haies.</figcaption>
+    </figure>
+  </div>
+
+  <section class="morning" aria-labelledby="t-matin">
+    <div class="wrap">
+      <h2 id="t-matin">Un programme s'adapte au temps qu'il fait</h2>
+      <p class="intro">Celui-ci démarre à 6 h : gazon 20 min, potager 15 min, haies 10 min. Changez la pluie et la saison pour voir ce que fait le contrôleur.</p>
+      <div class="controls">
+        <div>
+          <label for="rain">Pluie prévue sous 24 h <output id="rain-out" for="rain"></output></label>
+          <input id="rain" type="range" min="0" max="12" step="0.5" value="1">
+        </div>
+        <div>
+          <label for="season">Ajustement du mois <output id="season-out" for="season"></output></label>
+          <input id="season" type="range" min="10" max="200" step="10" value="100">
+        </div>
+      </div>
+      <p id="result" class="result" aria-live="polite"></p>
+      <ul id="zones" class="zones">
+        <li><span class="water"></span><span class="name"><b>Gazon</b><span class="when"></span></span></li>
+        <li><span class="water"></span><span class="name"><b>Potager</b><span class="when"></span></span></li>
+        <li><span class="water"></span><span class="name"><b>Haies</b><span class="when"></span></span></li>
+      </ul>
+      <div class="hours" aria-hidden="true"><span>6 h</span><span>6 h 30</span><span>7 h</span><span>7 h 30</span></div>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="t-quotidien">
+    <h2 id="t-quotidien">Au quotidien</h2>
+    <div class="features">
+      <div><h3>Arroser tout de suite</h3><p>Une zone ou toutes à la suite, de 5 à 40 minutes. La vanne se ferme seule.</p></div>
+      <div><h3>Programmer la semaine</h3><p>Jours, heure et durée par zone. Une seule zone coule à la fois, pour garder la pression.</p></div>
+      <div><h3>Mettre en pause</h3><p>Choisissez une date de reprise. Les programmes repartent seuls ce jour-là.</p></div>
+      <div><h3>Vérifier ce qui a coulé</h3><p>Les 50 derniers arrosages et les 20 dernières annulations restent dans l'historique.</p></div>
+    </div>
+  </section>
+
+  <section id="cablage" class="wrap block" aria-labelledby="t-cablage">
+    <h2 id="t-cablage">Le câblage</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Schéma de câblage">
+    <svg class="wiring" style="min-width:760px" viewBox="0 0 1110 330" role="img" aria-label="L'alimentation 5 V alimente l'ESP32 et le module de relais. L'ESP32 commande quatre relais. Les relais envoient le 24 V du transformateur vers les quatre électrovannes.">
+      <rect x="0" y="20" width="210" height="80" rx="14"/><text x="20" y="54">Alimentation 5 V</text><text x="20" y="78" class="small">2 A</text>
+      <rect x="0" y="230" width="210" height="80" rx="14"/><text x="20" y="264">Transformateur</text><text x="20" y="288" class="small">24 V AC, 1 A min.</text>
+      <rect x="300" y="20" width="200" height="80" rx="14"/><text x="320" y="54">ESP32</text><text x="320" y="78" class="small">DevKit v1</text>
+      <rect x="590" y="20" width="200" height="290" rx="14"/><text x="610" y="54">4 relais</text><text x="610" y="78" class="small">actifs à l'état bas</text>
+      <path class="wire" d="M210 60H300M250 60V130H590M500 60H590"/>
+      <text x="512" y="48" class="small">GPIO</text><text x="320" y="154" class="small">5 V vers les relais</text>
+      <path class="wire ac" d="M210 270H590M790 60H890M790 130H890M790 200H890M790 270H890"/>
+      <text x="320" y="256" class="small">24 V AC</text>
+      <rect x="890" y="34" width="220" height="52" rx="14"/><text x="910" y="66">Vanne zone 1</text>
+      <rect x="890" y="104" width="220" height="52" rx="14"/><text x="910" y="136">Vanne zone 2</text>
+      <rect x="890" y="174" width="220" height="52" rx="14"/><text x="910" y="206">Vanne zone 3</text>
+      <rect x="890" y="244" width="220" height="52" rx="14"/><text x="910" y="276">Vanne zone 4</text>
+    </svg>
+    </div>
+    <p class="sub" style="margin-top:20px">Schéma simplifié : le fil commun des vannes retourne au transformateur. Le <a href="https://github.com/paulbouvignies/AquaDomus/blob/main/docs/HARDWARE.md">guide de câblage</a> donne la liste complète, avec les composants de protection.</p>
+    <div class="split" style="margin-top:40px">
+      <table>
+        <thead><tr><th scope="col">Fonction</th><th scope="col">GPIO</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Zone 1</th><td>26</td></tr>
+          <tr><th scope="row">Zone 2</th><td>27</td></tr>
+          <tr><th scope="row">Zone 3</th><td>14</td></tr>
+          <tr><th scope="row">Zone 4</th><td>13</td></tr>
+          <tr><th scope="row">Bouton d'arrêt, vers GND</th><td>4</td></tr>
+          <tr><th scope="row">LED d'état</th><td>2</td></tr>
+        </tbody>
+      </table>
+      <div>
+        <p>Ces broches viennent de <a href="https://github.com/paulbouvignies/AquaDomus/blob/main/firmware/src/config.h"><code>config.h</code></a>, qui fait foi. Adaptez-les à votre câblage avant de flasher.</p>
+        <p class="warn">Le transformateur se branche sur le 230 V. Coupez le courant avant toute intervention. En cas de doute, faites appel à une personne qualifiée.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="installation" class="wrap block split" aria-labelledby="t-install">
+    <div>
+      <h2 id="t-install">Installer sur un ESP32</h2>
+      <p class="sub">Il faut <a href="https://platformio.org/">PlatformIO</a>, <a href="https://github.com/nvm-sh/nvm">nvm</a> avec Node.js 22 et une clé gratuite <a href="https://openweathermap.org/api">OpenWeatherMap</a> pour la météo.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Récupérez le code</h3><pre><code>git clone https://github.com/paulbouvignies/AquaDomus.git
+cd AquaDomus
+(cd frontend &amp;&amp; npm ci)</code></pre></li>
+      <li><h3>Renseignez le WiFi et la clé météo</h3><p>Copiez le modèle, puis complétez <code>secrets.h</code>. Git ignore ce fichier.</p><pre><code>cp firmware/src/secrets.example.h firmware/src/secrets.h</code></pre></li>
+      <li><h3>Branchez l'ESP32 en USB et déployez</h3><pre><code>./scripts/deploy.sh --sans-sauvegarde</code></pre></li>
+      <li><h3>Ouvrez aquadomus.local</h3><p>Dans Réglages, nommez vos zones et indiquez la position du jardin.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap block split" aria-labelledby="t-panne">
+    <div>
+      <h2 id="t-panne">Quand quelque chose tombe en panne</h2>
+      <p class="sub">Les programmes tournent sur l'ESP32. Internet ne sert qu'à régler l'horloge et à lire la météo.</p>
+    </div>
+    <table>
+      <tbody>
+        <tr><th scope="row">WiFi coupé</th><td>Les programmes continuent. Reconnexion tentée toutes les 30 s.</td></tr>
+        <tr><th scope="row">Météo indisponible</th><td>Les programmes arrosent normalement.</td></tr>
+        <tr><th scope="row">Redémarrage</th><td>Vannes fermées. Les programmes attendent l'heure exacte.</td></tr>
+        <tr><th scope="row">Firmware figé</th><td>Redémarrage après 30 s, vannes fermées.</td></tr>
+        <tr><th scope="row">Durée excessive</th><td>Aucune zone n'arrose plus de 40 min d'affilée.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="wrap block split" aria-labelledby="t-secu">
+    <h2 id="t-secu">Gardez-le sur votre réseau</h2>
+    <p>L'interface n'a pas de mot de passe : toute personne connectée à votre WiFi peut lancer un arrosage. N'ouvrez pas le port de l'ESP32 sur Internet. Pour y accéder de l'extérieur, passez par un VPN.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>AquaDomus, licence MIT</span>
+  <a href="demo/">Démo</a>
+  <a href="https://github.com/paulbouvignies/AquaDomus/blob/main/docs/API.md">API</a>
+  <a href="https://github.com/paulbouvignies/AquaDomus">Code source</a>
+</footer>
+<script src="simulation.js"></script>
+</body>
+</html>

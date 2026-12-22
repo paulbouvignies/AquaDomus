@@ -1,0 +1,34 @@
+# ── Firmware PlatformIO ───────────────────────────────────────────────────
+firmware/.pio/
+firmware/.vscode/
+# Build frontend copié par deploy.sh (sauf index.html de test)
+firmware/data/assets/
+
+# ── Frontend Node ─────────────────────────────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+# Site GitHub Pages assemblé par scripts/build-site.sh
+_site/
+
+# ── Sauvegardes créées par deploy.sh (contiennent la clé API) ──────────────
+backups/
+
+# ── Secrets / config locale ───────────────────────────────────────────────
+frontend/.env.local
+frontend/.env.*.local
+# Identifiants WiFi, clé météo, mot de passe de mise à jour
+firmware/src/secrets.h
+
+# ── macOS ─────────────────────────────────────────────────────────────────
+.DS_Store
+**/.DS_Store
+
+# ── Éditeurs ──────────────────────────────────────────────────────────────
+.vscode/settings.json
+.vscode/launch.json
+.idea/
+*.swp
+*.swo
+
+# ── Logs ─────────────────────────────────────────────────────────────────
+*.log

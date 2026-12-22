@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* Police embarquée : l'ESP32 la sert lui-même, sans accès Internet */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2');
+}
+
+/* Palette : toute l'interface lit ces variables, .dark les redéfinit.
+   surface = fond · ink/sub = textes · soft = blocs (soft-hover au survol) · line = filets
+   water = actions · fill = eau qui coule · alert = arrêt · on = texte sur water/alert */
+@theme {
+  --font-sans: 'Hanken Grotesk', system-ui, sans-serif;
+  --color-surface: #ffffff;
+  --color-ink: #10302b;
+  --color-sub: #4f6761;
+  --color-soft: #edf3f1;
+  --color-soft-hover: #dde8e4;
+  --color-line: #d5e0dc;
+  --color-track: #7c928c;
+  --color-water: #0b6394;
+  --color-fill: #b9ddf0;
+  --color-alert: #b3261e;
+  --color-on: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-surface: #14211f;
+  --color-ink: #eaf3f0;
+  --color-sub: #a9bdb7;
+  --color-soft: #20312e;
+  --color-soft-hover: #2c423d;
+  --color-line: #364b46;
+  --color-track: #6b817b;
+  --color-water: #8ccbec;
+  --color-fill: #1d5472;
+  --color-alert: #ffb4ab;
+  --color-on: #0d2230;
+}
+
+@layer base {
+  body { @apply bg-surface text-ink tabular-nums; }
+  button:not(:disabled), select, summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-water); outline-offset: 2px; }
+  input[type=range] { @apply w-full h-9 m-0; accent-color: var(--color-water); }
+}
+
+@layer components {
+  .btn, .btn-main, .btn-quiet { @apply inline-flex items-center justify-center gap-2 min-h-12 px-4 rounded-[14px] font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-main { @apply bg-water text-on font-bold not-disabled:hover:bg-water/85; }
+  .btn-quiet { @apply border-[1.5px] border-line bg-surface text-ink not-disabled:hover:bg-soft not-disabled:hover:border-track; }
+  .chip { @apply rounded-xl bg-soft transition-colors hover:bg-soft-hover; }
+  .chip[aria-pressed=true] { @apply bg-water text-on font-bold hover:bg-water/85; }
+  .icon-link { @apply shrink-0 w-11 h-11 flex items-center justify-center rounded-xl transition-colors hover:bg-soft; }
+  .field { @apply block w-full min-w-0 h-12 px-3.5 border-[1.5px] border-line rounded-xl bg-surface text-ink font-normal transition-colors hover:border-track; }
+  .section-title { @apply text-lg font-bold; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0s !important; }
+}
