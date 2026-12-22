@@ -52,7 +52,9 @@ Ouvrez ensuite <http://localhost:5173>.
 
 ### Matériel
 
-Un ESP32 DevKit v1 (4 Mo), un module de 4 relais actifs à l'état bas, un transformateur 24 V AC et une alimentation 5 V. La liste complète et les schémas sont dans [docs/HARDWARE.md](docs/HARDWARE.md).
+Un ESP32 DevKit v1 (4 Mo), quatre relais actifs à l'état bas (deux modules de 2), un transformateur 24 V AC et un chargeur USB 5 V. La liste complète et les schémas sont dans [docs/HARDWARE.md](docs/HARDWARE.md).
+
+Un [boîtier à imprimer en 3D](docs/HARDWARE.md#boîtier-à-imprimer) est fourni, pour un usage intérieur ou abrité.
 
 | Fonction | GPIO |
 |---|---|
@@ -138,6 +140,7 @@ flowchart LR
 ```
 firmware/    API REST, programmes, météo et vannes (C++, PlatformIO)
 frontend/    interface web (Vue 3, TypeScript, Tailwind CSS)
+hardware/    boîtier à imprimer en 3D
 scripts/     déploiement et sauvegarde
 docs/        câblage, API, cahier des charges
 ```
