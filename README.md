@@ -15,10 +15,7 @@ Un ESP32, quatre relais, aucune application à installer, aucun abonnement.
 
 </div>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/apercu-sombre.png">
-  <img src="docs/images/apercu-clair.png" alt="Accueil sur ordinateur pendant un arrosage, et sur téléphone avec le prochain arrosage">
-</picture>
+<img src="docs/images/apercu-clair.png" alt="Accueil sur ordinateur pendant un arrosage, et sur téléphone avec le prochain arrosage">
 
 AquaDomus remplace un programmateur d'arrosage classique. L'ESP32 ouvre les électrovannes, lance les programmes à l'heure et sert lui-même l'interface web sur votre réseau local. Internet ne sert qu'à régler l'horloge et à lire la météo.
 
@@ -32,15 +29,9 @@ AquaDomus remplace un programmateur d'arrosage classique. L'ESP32 ouvre les éle
 - **Garder une trace** : les 50 derniers arrosages et les 20 dernières annulations.
 - **Se mettre à jour par WiFi** : avec mot de passe et retour automatique à la version précédente en cas d'échec.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/mobile-sombre.png">
-  <img src="docs/images/mobile-clair.png" alt="Sur téléphone : arrosage en cours, modification d'un programme, historique et réglages">
-</picture>
+<img src="docs/images/mobile-clair.png" alt="Sur téléphone : arrosage en cours, modification d'un programme, historique et réglages">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/programmes-sombre.png">
-  <img src="docs/images/programmes-clair.png" alt="Liste des programmes sur ordinateur">
-</picture>
+<img src="docs/images/programmes-clair.png" alt="Liste des programmes sur ordinateur">
 
 <sub>Captures réalisées avec les données de démonstration.</sub>
 

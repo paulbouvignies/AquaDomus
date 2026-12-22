@@ -2,12 +2,16 @@ import { ref, computed } from 'vue'
 
 export type ThemeMode = 'light' | 'dark' | 'auto'
 
+// Démo publique : thème clair par défaut, comme la page qui l'entoure
+const IS_DEMO = import.meta.env.MODE === 'demo'
+const KEY = IS_DEMO ? 'aquadomus-demo-theme' : 'aquadomus-theme'
+
 function getStored(): ThemeMode {
   try {
-    const v = localStorage.getItem('aquadomus-theme')
+    const v = localStorage.getItem(KEY)
     if (v === 'light' || v === 'dark' || v === 'auto') return v
   } catch {}
-  return 'auto'
+  return IS_DEMO ? 'light' : 'auto'
 }
 
 function systemIsDark(): boolean {
@@ -23,7 +27,7 @@ const mode = ref<ThemeMode>(getStored())
 function apply(m: ThemeMode) {
   document.documentElement.classList.toggle('dark', resolveIsDark(m))
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', resolveIsDark(m) ? '#14211f' : '#ffffff')
-  try { localStorage.setItem('aquadomus-theme', m) } catch {}
+  try { localStorage.setItem(KEY, m) } catch {}
 }
 
 apply(mode.value)

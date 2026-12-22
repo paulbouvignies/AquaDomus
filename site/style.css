@@ -6,15 +6,9 @@
   src: url('hanken-grotesk.woff2') format('woff2');
 }
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --surface: #ffffff; --ink: #10302b; --sub: #4f6761; --soft: #edf3f1;
   --line: #d5e0dc; --water: #0b6394; --fill: #b9ddf0; --alert: #b3261e; --on: #ffffff;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --surface: #14211f; --ink: #eaf3f0; --sub: #a9bdb7; --soft: #20312e;
-    --line: #364b46; --water: #8ccbec; --fill: #1d5472; --alert: #ffb4ab; --on: #0d2230;
-  }
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -43,7 +37,6 @@ pre { margin: 12px 0 0; padding: 14px 16px; white-space: pre-wrap; overflow-wrap
 .btn.main { border-color: var(--water); background: var(--water); color: var(--on); font-weight: 700; }
 .btn.main:hover { opacity: .88; }
 .phone iframe { display: block; width: 100%; height: 780px; border: 6px solid #10302b; border-radius: 42px; background: var(--surface); }
-@media (prefers-color-scheme: dark) { .phone iframe { border-color: #4b635d; } }
 .phone figcaption { margin-top: 14px; text-align: center; font-size: 15px; color: var(--sub); }
 
 .morning { background: var(--soft); padding-block: 88px; }
